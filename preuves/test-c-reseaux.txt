@@ -1,0 +1,3 @@
+portail-campus_web_net : gateway web-b web-a 
+portail-campus_admin_net : adminer gateway 
+portail-campus_data_net : adminer db 

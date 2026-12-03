@@ -1,0 +1,3 @@
+CONTAINER           REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+web-a               portail-campus      1.0                 linux/amd64         d6f61cc06525        72MB                20 hours ago
+web-b               portail-campus      1.0                 linux/amd64         d6f61cc06525        72MB                20 hours ago

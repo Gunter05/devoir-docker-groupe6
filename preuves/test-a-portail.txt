@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Server: nginx/1.27.3
+Date: Thu, 03 Dec 2026 22:40:03 GMT
+Content-Type: text/html
+Content-Length: 772
+Connection: keep-alive
+Last-Modified: Thu, 03 Dec 2026 02:36:08 GMT
+ETag: "6b10d598-304"
+X-Served-By: web-a
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
