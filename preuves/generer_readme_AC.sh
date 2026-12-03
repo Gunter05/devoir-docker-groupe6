@@ -29,7 +29,7 @@ say '```bash' "git clone $URL" 'cd <dossier-du-depot>' 'cp .env.example .env' 'd
 say '**Résultat observé :**' ''
 bloc 'docker compose ps'
 bloc 'docker compose exec -T gateway nginx -t'
-bloc 'curl -i -s http://localhost:8080/ | head -8'
+bloc "curl -i -s http://localhost:8080/ | tr -d '\\r' | grep -iE '^(HTTP/|X-Served-By|Content-Type)'"
 bloc 'curl -i -s http://localhost:8080/sante'
 bloc "curl -i -s -H 'Host: db.localhost' http://127.0.0.1:8080/ | head -5"
 bloc 'docker compose images web-a web-b'
@@ -42,7 +42,9 @@ nids=$(docker inspect -f '{{.Image}}' web-a web-b 2>/dev/null | sort -u | wc -l 
 code_portail=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/)
 code_sante=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/sante)
 code_admin=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: db.localhost' http://127.0.0.1:8080/)
+servedby=$(curl -s -D - -o /dev/null http://localhost:8080/ | tr -d '\r' | awk -F': ' 'tolower($1)=="x-served-by"{print $2}')
 say '**Vérifications automatiques :**' ''
+case "$servedby" in web-a|web-b) say "- ✔ En-tête X-Served-By du portail : $servedby" ;; *) say "- ✘ En-tête X-Served-By du portail : ${servedby:-absent} (attendu : web-a ou web-b)"; A_OK=0 ;; esac
 verdict 'Services en cours d’exécution' "$running" 5          || A_OK=0
 verdict 'État de santé de db' "${health:-inconnu}" healthy      || A_OK=0
 verdict 'Nombre d’ID d’image distincts pour web-a et web-b' "$nids" 1 || A_OK=0

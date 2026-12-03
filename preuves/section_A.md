@@ -19,11 +19,11 @@ docker compose images web-a web-b
 ```console
 $ docker compose ps
 NAME      IMAGE                 COMMAND                  SERVICE   CREATED          STATUS                    PORTS
-adminer   adminer:4.8.1         "entrypoint.sh php -…"   adminer   24 minutes ago   Up 23 minutes             8080/tcp
-db        mariadb:11.4.4        "docker-entrypoint.s…"   db        24 minutes ago   Up 23 minutes (healthy)   3306/tcp
-gateway   nginx:1.27.3-alpine   "/docker-entrypoint.…"   gateway   24 minutes ago   Up 23 minutes             127.0.0.1:8080->80/tcp
-web-a     portail-campus:1.0    "/docker-entrypoint.…"   web-a     24 minutes ago   Up 23 minutes             80/tcp
-web-b     portail-campus:1.0    "/docker-entrypoint.…"   web-b     24 minutes ago   Up 23 minutes             80/tcp
+adminer   adminer:4.8.1         "entrypoint.sh php -…"   adminer   42 minutes ago   Up 42 minutes             8080/tcp
+db        mariadb:11.4.4        "docker-entrypoint.s…"   db        42 minutes ago   Up 42 minutes (healthy)   3306/tcp
+gateway   nginx:1.27.3-alpine   "/docker-entrypoint.…"   gateway   42 minutes ago   Up 42 minutes             127.0.0.1:8080->80/tcp
+web-a     portail-campus:1.0    "/docker-entrypoint.…"   web-a     42 minutes ago   Up 42 minutes             80/tcp
+web-b     portail-campus:1.0    "/docker-entrypoint.…"   web-b     42 minutes ago   Up 42 minutes             80/tcp
 ```
 
 ```console
@@ -33,22 +33,17 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 ```
 
 ```console
-$ curl -i -s http://localhost:8080/ | head -8
+$ curl -i -s http://localhost:8080/ | tr -d '\r' | grep -iE '^(HTTP/|X-Served-By|Content-Type)'
 HTTP/1.1 200 OK
-Server: nginx/1.27.3
-Date: Thu, 03 Dec 2026 22:58:47 GMT
 Content-Type: text/html
-Content-Length: 772
-Connection: keep-alive
-Last-Modified: Thu, 03 Dec 2026 02:36:08 GMT
-ETag: "6b10d598-304"
+X-Served-By: web-a
 ```
 
 ```console
 $ curl -i -s http://localhost:8080/sante
 HTTP/1.1 200 OK
 Server: nginx/1.27.3
-Date: Thu, 03 Dec 2026 22:58:47 GMT
+Date: Thu, 03 Dec 2026 23:17:37 GMT
 Content-Type: text/plain
 Content-Length: 3
 Connection: keep-alive
@@ -60,7 +55,7 @@ OK
 $ curl -i -s -H 'Host: db.localhost' http://127.0.0.1:8080/ | head -5
 HTTP/1.1 200 OK
 Server: nginx/1.27.3
-Date: Thu, 03 Dec 2026 22:58:47 GMT
+Date: Thu, 03 Dec 2026 23:17:37 GMT
 Content-Type: text/html; charset=utf-8
 Transfer-Encoding: chunked
 ```
@@ -68,8 +63,8 @@ Transfer-Encoding: chunked
 ```console
 $ docker compose images web-a web-b
 CONTAINER           REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
-web-a               portail-campus      1.0                 linux/amd64         d6f61cc06525        72MB                20 hours ago
-web-b               portail-campus      1.0                 linux/amd64         d6f61cc06525        72MB                20 hours ago
+web-a               portail-campus      1.0                 linux/amd64         d6f61cc06525        72MB                21 hours ago
+web-b               portail-campus      1.0                 linux/amd64         d6f61cc06525        72MB                21 hours ago
 ```
 
 ```console
@@ -85,6 +80,7 @@ $ docker run --rm --entrypoint cat portail-campus:1.0 /etc/nginx/conf.d/default.
 
 **Vérifications automatiques :**
 
+- ✔ En-tête X-Served-By du portail : web-a
 - ✔ Services en cours d’exécution : 5
 - ✔ État de santé de db : healthy
 - ✔ Nombre d’ID d’image distincts pour web-a et web-b : 1
