@@ -1,0 +1,2 @@
+/gateway : portail-campus_admin_net portail-campus_web_net 
+/db : portail-campus_data_net 
