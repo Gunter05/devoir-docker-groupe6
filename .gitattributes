@@ -1,0 +1,3 @@
+# Fins de ligne Unix pour tous les fichiers (évite les erreurs Nginx/Docker sous Windows)
+* text=auto eol=lf
+*.pem binary

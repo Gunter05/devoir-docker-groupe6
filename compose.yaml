@@ -1,0 +1,86 @@
+# Portail du campus - Groupe 6
+# Cinq services, trois réseaux, un volume. Seul "gateway" publie un port.
+
+name: portail-campus
+
+services:
+  # --- Reverse proxy : seul point d'entrée (lot 2) ---
+  gateway:
+    image: nginx:1.27.3-alpine
+    container_name: gateway
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./proxy/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - web_net
+      - admin_net
+    depends_on:
+      - web-a
+      - web-b
+      - adminer
+    restart: unless-stopped
+
+  # --- Deux serveurs web issus de la même image (lot 1) ---
+  web-a:
+    build: ./portail
+    image: portail-campus:1.0
+    container_name: web-a
+    hostname: web-a
+    networks:
+      - web_net
+    restart: unless-stopped
+
+  web-b:
+    image: portail-campus:1.0      # réutilise l'image construite par web-a
+    pull_policy: never             # ne jamais chercher cette image sur Docker Hub
+    container_name: web-b
+    hostname: web-b
+    depends_on:
+      - web-a                      # web-a déclenche la construction de l'image
+    networks:
+      - web_net
+    restart: unless-stopped
+
+  # --- Interface d'administration de la base (lot 3) ---
+  adminer:
+    image: adminer:4.8.1
+    container_name: adminer
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - admin_net
+      - data_net
+    restart: unless-stopped
+
+  # --- Base de données (lot 3) ---
+  db:
+    image: mariadb:11.4.4
+    container_name: db
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?définir MARIADB_ROOT_PASSWORD dans .env}
+      MARIADB_DATABASE: ${MARIADB_DATABASE:?définir MARIADB_DATABASE dans .env}
+      MARIADB_USER: ${MARIADB_USER:?définir MARIADB_USER dans .env}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?définir MARIADB_PASSWORD dans .env}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - data_net
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    restart: unless-stopped
+
+networks:
+  web_net:      # gateway, web-a, web-b
+  admin_net:    # gateway, adminer
+  data_net:     # adminer, db
+
+volumes:
+  db_data:

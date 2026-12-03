@@ -1,0 +1,15 @@
+# Secrets locaux
+.env
+
+# Fichiers du système / éditeur
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Clés privées : ne jamais les versionner
+*.pem
+*.key
+.ssh/
