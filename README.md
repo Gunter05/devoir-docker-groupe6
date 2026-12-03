@@ -8,7 +8,7 @@ Devoir pratique INGE 4 SRT – Virtualisation, conteneurs et cloud.
 |---|---|---|
 | BITOUKOA Ousmane Lamé | Lot 1 | Image du portail, réseaux, schéma, tests A et C |
 | TSOFACK *(prénom à compléter)* | Lot 2 | Reverse proxy, tests B et D |
-| TSALA *(prénom à compléter)* | Lot 3 | Base de données, persistance, tests E et F |
+| TSALA Yannick Bertrand | Lot 3 | Base de données, persistance, tests E et F |
 
 ## Architecture
 
