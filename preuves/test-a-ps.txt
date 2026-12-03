@@ -1,0 +1,6 @@
+NAME      IMAGE                 COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+adminer   adminer:4.8.1         "entrypoint.sh php -…"   adminer   4 minutes ago   Up 3 minutes             8080/tcp
+db        mariadb:11.4.4        "docker-entrypoint.s…"   db        4 minutes ago   Up 4 minutes (healthy)   3306/tcp
+gateway   nginx:1.27.3-alpine   "/docker-entrypoint.…"   gateway   4 minutes ago   Up 3 minutes             127.0.0.1:8080->80/tcp
+web-a     portail-campus:1.0    "/docker-entrypoint.…"   web-a     4 minutes ago   Up 4 minutes             80/tcp
+web-b     portail-campus:1.0    "/docker-entrypoint.…"   web-b     4 minutes ago   Up 4 minutes             80/tcp
